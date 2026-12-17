@@ -16,16 +16,16 @@ namespace Guch2D
 
     struct ContactPoint final
     {
-        Vect Position;
-        float AccumulatedNormalImpulse = 0.0F;
-        float AccumulatedTangentImpulse = 0.0F;
-
         bool operator==(const ContactPoint& other) const
         {
             return this->Position == other.Position
                 && this->AccumulatedNormalImpulse == other.AccumulatedNormalImpulse
                 && this->AccumulatedTangentImpulse == other.AccumulatedTangentImpulse;
         }
+
+        Vect Position;
+        float AccumulatedNormalImpulse = 0.0F;
+        float AccumulatedTangentImpulse = 0.0F;
     };
 
     struct CollisionPoints final
@@ -40,10 +40,6 @@ namespace Guch2D
 
     struct Collision final
     {
-        std::weak_ptr<CollisionBody> BodyA;
-        std::weak_ptr<CollisionBody> BodyB;
-        CollisionPoints Points;
-
         bool operator==(const Collision& other) const
         {
             return this->BodyA.lock() == other.BodyA.lock()
@@ -53,6 +49,10 @@ namespace Guch2D
                 && this->Points.Depth == other.Points.Depth
                 && this->Points.HasCollision == other.Points.HasCollision;
         }
+
+        std::weak_ptr<CollisionBody> BodyA;
+        std::weak_ptr<CollisionBody> BodyB;
+        CollisionPoints Points;
     };
 
     class CollisionBody
