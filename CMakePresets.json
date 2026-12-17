@@ -62,25 +62,32 @@
   "buildPresets": [
     {
       "name": "debug",
-      "configurePreset": "debug"
+      "configurePreset": "debug",
+      "jobs": 8
     },
     {
       "name": "debug-coverage",
-      "configurePreset": "debug-coverage"
+      "configurePreset": "debug-coverage",
+      "jobs": 8
     },
     {
       "name": "release",
-      "configurePreset": "release"
+      "configurePreset": "release",
+      "jobs": 8
     },
     {
       "name": "relwithdebinfo",
-      "configurePreset": "relwithdebinfo"
+      "configurePreset": "relwithdebinfo",
+      "jobs": 8
     }
   ],
   "testPresets": [
     {
       "name": "debug",
       "configurePreset": "debug",
+      "execution": {
+        "jobs": 8
+      },
       "output": {
         "outputOnFailure": true
       }
@@ -88,6 +95,9 @@
     {
       "name": "debug-coverage",
       "configurePreset": "debug-coverage",
+      "execution": {
+        "jobs": 8
+      },
       "output": {
         "outputOnFailure": true
       }
@@ -95,6 +105,9 @@
     {
       "name": "release",
       "configurePreset": "release",
+      "execution": {
+        "jobs": 8
+      },
       "output": {
         "outputOnFailure": true
       }
@@ -102,6 +115,9 @@
     {
       "name": "relwithdebinfo",
       "configurePreset": "relwithdebinfo",
+      "execution": {
+        "jobs": 8
+      },
       "output": {
         "outputOnFailure": true
       }
